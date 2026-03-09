@@ -1,0 +1,532 @@
+import { useState } from "react";
+
+const PROGRAM = {
+  title: "VOCAL ENGLISH METHOD",
+  subtitle: "歌声で英語を制する、日本人のための革命的メソッド",
+  science: [
+    { icon: "🎵", title: "音楽記憶効果", desc: "メロディと紐づいた情報は通常の3〜5倍長く記憶に定着（音楽認知神経科学より）" },
+    { icon: "🗣️", title: "発声訓練との共鳴", desc: "歌の腹式呼吸・口腔共鳴は英語の母音・子音の物理的産出と同一メカニズム" },
+    { icon: "👂", title: "リズム知覚の強化", desc: "英語は「ストレスタイミング言語」。歌のビートトレーニングがそのままリスニング力に直結" },
+    { icon: "🧠", title: "情動記憶の活用", desc: "感情を伴う歌唱体験は扁桃体を活性化し、語彙の長期保持率を大幅向上" },
+  ],
+  phases: [
+    {
+      phase: 1,
+      name: "BREATH & SOUND",
+      period: "第1〜2週",
+      color: "#ff6b6b",
+      icon: "🌬️",
+      focus: "呼吸法と母音の解放",
+      goal: "日本語の「閉じた」発音を開放し、英語の母音空間を獲得する",
+      problem: "日本語は口を小さく使う。英語の母音（特にæ, ɑ, ʌ）は顎・口腔を大きく使う必要がある",
+      vocal_link: "歌の「母音の響かせ方」がそのまま英語発音の基盤になる",
+      drills: [
+        { name: "腹式呼吸ウォームアップ", time: "5分", desc: "「ハー」と息を吐きながら横隔膜を意識。発声前のルーティンを英語練習前にも流用" },
+        { name: "母音チャント", time: "10分", desc: "A-E-I-O-U を音階（ドレミ）に乗せて発声。口の形を鏡で確認しながら行う" },
+        { name: "æ vs ɑ 対比練習", time: "10分", desc: "「cat / cut / car」を歌のフレーズに乗せて反復。顎の開き方の違いを体で覚える" },
+        { name: "ハミング共鳴", time: "5分", desc: "鼻腔共鳴を使ったハミングで「n, m, ŋ」の英語鼻音を自然習得" },
+      ],
+      songs: ["Let It Go（母音の開放感）", "Somewhere Over the Rainbow（長母音の伸ばし方）"],
+      checkpoint: "cat / cut / car を聞き分け・言い分けできる",
+    },
+    {
+      phase: 2,
+      name: "RHYTHM & STRESS",
+      period: "第3〜4週",
+      color: "#ffa500",
+      icon: "🥁",
+      focus: "英語リズムと強弱アクセントの体得",
+      goal: "日本語の「等拍性」から脱却し、英語の「強弱拍」を体に刻む",
+      problem: "日本語はすべての拍が均等（モーラ拍）。英語は強い音節と弱い音節が交互に現れる（ストレス拍）",
+      vocal_link: "歌のビート感覚・強拍・弱拍の感覚がそのまま英語リズムの習得に使える",
+      drills: [
+        { name: "手拍子リズム分解", time: "5分", desc: "「beau-TI-ful」など3音節語を手拍子で強弱を表現。強拍を大きく叩く" },
+        { name: "シャドウイング×ビート", time: "15分", desc: "メトロノーム（80BPM）に合わせて英文をシャドウイング。強ストレスをビートに合わせる" },
+        { name: "内容語vs機能語", time: "10分", desc: "「I WANT to GO to the STORE」など、内容語（大声）と機能語（小声）を歌うように読む" },
+      ],
+      songs: ["We Will Rock You（ストレスの体感）", "Happy（シンコペーションで弱拍練習）"],
+      checkpoint: "英文を読むとき、自然に強弱がつけられる",
+    },
+    {
+      phase: 3,
+      name: "CONSONANT CONQUEST",
+      period: "第5〜6週",
+      color: "#4ecdc4",
+      icon: "⚡",
+      focus: "日本人最難関子音の完全攻略",
+      goal: "L/R, th, v/b, f/h の4大難関を歌の発声技術で克服する",
+      problem: "日本語にない子音は「知識」では習得できない。口・舌・歯の物理的な配置を筋肉記憶として刻む必要がある",
+      vocal_link: "歌の調音訓練（子音を明瞭に発音する技術）がそのまま英語子音の攻略に直結",
+      drills: [
+        { name: "L/R 舌トレーニング", time: "10分", desc: "L=舌先を歯茎につける、R=舌を巻かずに引く。「really lovely」を音階で反復歌唱" },
+        { name: "th 歯間音チャント", time: "10分", desc: "舌を軽く歯で挟んで「the / this / that」。ゆっくりした曲調で正確さ優先" },
+        { name: "v/b 唇トレーニング", time: "5分", desc: "V=上の歯を下唇に当てて振動、B=両唇を弾く。「very beautiful」を交互に" },
+        { name: "f/h 気息音練習", time: "5分", desc: "F=摩擦音（息を細く）、H=開放音（息を広く）。歌の息コントロールをそのまま活用" },
+      ],
+      songs: ["Let Her Go（L/R の実践）", "This Is Me（th の実践）"],
+      checkpoint: "L と R を含む単語を正確に発音・聞き分けできる",
+    },
+    {
+      phase: 4,
+      name: "MELODY & INTONATION",
+      period: "第7〜8週",
+      color: "#a29bfe",
+      icon: "🎶",
+      focus: "英語イントネーションを「歌」として習得",
+      goal: "英語の抑揚パターンを音楽的に理解し、自然な話し方を身につける",
+      problem: "日本語は音の高低が語を区別する（高低アクセント）。英語は感情・意図を高低で表現する（イントネーション）",
+      vocal_link: "メロディラインの感覚でイントネーションを捉えると、体に自然にしみ込む",
+      drills: [
+        { name: "上昇・下降音型練習", time: "10分", desc: "Yes/No疑問文（↑上昇）vs 平叙文（↓下降）を音楽の音型として歌う" },
+        { name: "感情イントネーション", time: "10分", desc: "「Really?」を驚き・疑い・皮肉で歌い分け。同じ言葉でも音型が全然違うことを体感" },
+        { name: "ニュース音読", time: "10分", desc: "BBCニュースをアナウンサーのイントネーションをそのままなぞって歌うように音読" },
+      ],
+      songs: ["Someone Like You（物語るような抑揚）", "Imagine（穏やかな語りかけ）"],
+      checkpoint: "疑問文と平叙文のイントネーションを自然に使い分けられる",
+    },
+    {
+      phase: 5,
+      name: "FLOW & FUSION",
+      period: "第9〜12週",
+      color: "#fd79a8",
+      icon: "🌊",
+      focus: "音の連結・脱落・同化の体得",
+      goal: "ネイティブの「速くて聞こえない」問題を完全解決する",
+      problem: "ネイティブは単語を個別に発音しない。「want to→wanna」「did you→didja」のように音が変化・融合する",
+      vocal_link: "歌では歌詞の音が自然に連結する。その感覚を会話でも使う",
+      drills: [
+        { name: "リンキング練習", time: "10分", desc: "「an apple / not at all / turn it on」など子音+母音の連結を歌のフレーズで練習" },
+        { name: "短縮形チャント", time: "10分", desc: "gonna/wanna/kinda/shoulda などをラップ的なリズムで反復練習" },
+        { name: "聞き取りディクテーション", time: "15分", desc: "好きな洋楽の歌詞を聞き取って書き取る。連結部分がどう聞こえるかを分析" },
+      ],
+      songs: ["Shape of You（リンキングの宝庫）", "Rolling in the Deep（速いパッセージ）"],
+      checkpoint: "ネイティブスピードの英語で音の変化を聞き取れる",
+    },
+  ],
+  weekly: [
+    { day: "月", activity: "発声ウォームアップ＋フェーズドリル", time: "30分" },
+    { day: "火", activity: "洋楽シャドウイング（今週の課題曲）", time: "20分" },
+    { day: "水", activity: "リスニング＋ディクテーション", time: "25分" },
+    { day: "木", activity: "発声ウォームアップ＋フェーズドリル", time: "30分" },
+    { day: "金", activity: "アウトプット練習（スピーキング録音）", time: "20分" },
+    { day: "土", activity: "週間復習＋好きな洋楽で自由練習", time: "40分" },
+    { day: "日", activity: "休息（洋楽を流し聴きするだけでOK）", time: "自由" },
+  ],
+};
+
+export default function App() {
+  const [tab, setTab] = useState("overview");
+  const [openPhase, setOpenPhase] = useState(null);
+  const [checkedDrills, setCheckedDrills] = useState({});
+
+  const toggleDrill = (phaseIdx, drillIdx) => {
+    const key = `${phaseIdx}-${drillIdx}`;
+    setCheckedDrills(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  return (
+    <div style={s.root}>
+      {/* BG decoration */}
+      <div style={s.bgCircle1} />
+      <div style={s.bgCircle2} />
+
+      {/* Header */}
+      <header style={s.header}>
+        <div style={s.headerInner}>
+          <div>
+            <div style={s.logoTag}>🎤 VOCAL × ENGLISH</div>
+            <h1 style={s.title}>{PROGRAM.title}</h1>
+            <p style={s.subtitle}>{PROGRAM.subtitle}</p>
+          </div>
+          <div style={s.badge}>12週間<br/>完全プログラム</div>
+        </div>
+      </header>
+
+      {/* Tabs */}
+      <div style={s.tabBar}>
+        {[
+          { id: "overview", label: "🔬 科学的根拠" },
+          { id: "program", label: "📋 学習プログラム" },
+          { id: "schedule", label: "📅 週間スケジュール" },
+        ].map(t => (
+          <button key={t.id} style={{ ...s.tab, ...(tab === t.id ? s.tabActive : {}) }}
+            onClick={() => setTab(t.id)}>{t.label}</button>
+        ))}
+      </div>
+
+      <div style={s.content}>
+
+        {/* OVERVIEW TAB */}
+        {tab === "overview" && (
+          <div style={s.fadeIn}>
+            <h2 style={s.sectionTitle}>なぜ「歌声」で英語が変わるのか？</h2>
+            <p style={s.sectionDesc}>
+              歌唱訓練と英語習得は、脳と身体の同じメカニズムを共有しています。
+              あなたの発声スキルは、英語学習において圧倒的なアドバンテージになります。
+            </p>
+            <div style={s.scienceGrid}>
+              {PROGRAM.science.map((s_, i) => (
+                <div key={i} style={sc.sciCard}>
+                  <div style={sc.sciIcon}>{s_.icon}</div>
+                  <div style={sc.sciTitle}>{s_.title}</div>
+                  <div style={sc.sciDesc}>{s_.desc}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={sc.problemBox}>
+              <h3 style={sc.problemTitle}>🎯 日本人英語の3大問題と、歌声による解決</h3>
+              <div style={sc.problemGrid}>
+                {[
+                  { problem: "母音が「閉じている」", cause: "日本語の口の使い方の習慣", solution: "歌の母音開放訓練で口腔を広げる" },
+                  { problem: "リズムが平坦", cause: "日本語はモーラ拍（等拍）", solution: "歌のビート感覚で英語の強弱拍を体得" },
+                  { problem: "速い英語が聞こえない", cause: "音の連結・変化を知らない", solution: "歌詞のディクテーションで自然に習得" },
+                ].map((item, i) => (
+                  <div key={i} style={sc.pItem}>
+                    <div style={sc.pProblem}>❌ {item.problem}</div>
+                    <div style={sc.pCause}>原因：{item.cause}</div>
+                    <div style={sc.pSolution}>✅ {item.solution}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={sc.roadmap}>
+              <h3 style={sc.roadmapTitle}>📍 12週間の習得ロードマップ</h3>
+              <div style={sc.roadmapRow}>
+                {PROGRAM.phases.map((p, i) => (
+                  <div key={i} style={sc.roadmapItem}>
+                    <div style={{ ...sc.roadmapDot, background: p.color }}>{p.icon}</div>
+                    {i < PROGRAM.phases.length - 1 && <div style={sc.roadmapLine} />}
+                    <div style={sc.roadmapLabel}>{p.period}</div>
+                    <div style={sc.roadmapName}>{p.name}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* PROGRAM TAB */}
+        {tab === "program" && (
+          <div style={s.fadeIn}>
+            <h2 style={s.sectionTitle}>5フェーズ 学習プログラム</h2>
+            <p style={s.sectionDesc}>各フェーズをクリックして詳細ドリルを確認。チェックボックスで進捗を管理できます。</p>
+            <div style={sc.phaseList}>
+              {PROGRAM.phases.map((phase, pi) => {
+                const isOpen = openPhase === pi;
+                const doneCount = phase.drills.filter((_, di) => checkedDrills[`${pi}-${di}`]).length;
+                return (
+                  <div key={pi} style={sc.phaseCard}>
+                    <button style={{ ...sc.phaseHeader, borderLeft: `5px solid ${phase.color}` }}
+                      onClick={() => setOpenPhase(isOpen ? null : pi)}>
+                      <div style={sc.phaseLeft}>
+                        <span style={sc.phaseIcon}>{phase.icon}</span>
+                        <div>
+                          <div style={sc.phaseNum}>Phase {phase.phase} · {phase.period}</div>
+                          <div style={sc.phaseName}>{phase.name}</div>
+                          <div style={sc.phaseFocus}>{phase.focus}</div>
+                        </div>
+                      </div>
+                      <div style={sc.phaseRight}>
+                        <div style={{ ...sc.progressRing, background: `conic-gradient(${phase.color} ${(doneCount / phase.drills.length) * 360}deg, #2a2a3e ${(doneCount / phase.drills.length) * 360}deg)` }}>
+                          <div style={sc.progressRingInner}>{doneCount}/{phase.drills.length}</div>
+                        </div>
+                        <span style={sc.chevron}>{isOpen ? "▲" : "▼"}</span>
+                      </div>
+                    </button>
+
+                    {isOpen && (
+                      <div style={sc.phaseBody}>
+                        <div style={sc.goalBox}>
+                          <div style={sc.goalLabel}>🎯 フェーズ目標</div>
+                          <div style={sc.goalText}>{phase.goal}</div>
+                        </div>
+                        <div style={sc.problemMini}>
+                          <span style={sc.problemMiniLabel}>日本人の問題：</span>{phase.problem}
+                        </div>
+                        <div style={sc.vocalLink}>
+                          <span style={sc.vocalLinkLabel}>🎤 発声との連携：</span>{phase.vocal_link}
+                        </div>
+
+                        <h4 style={sc.drillTitle}>📝 デイリードリル</h4>
+                        {phase.drills.map((drill, di) => {
+                          const key = `${pi}-${di}`;
+                          const done = !!checkedDrills[key];
+                          return (
+                            <div key={di} style={{ ...sc.drillCard, ...(done ? sc.drillDone : {}) }}
+                              onClick={() => toggleDrill(pi, di)}>
+                              <div style={sc.drillCheck}>{done ? "✅" : "⬜"}</div>
+                              <div style={sc.drillInfo}>
+                                <div style={sc.drillName}>{drill.name} <span style={sc.drillTime}>⏱ {drill.time}</span></div>
+                                <div style={sc.drillDesc}>{drill.desc}</div>
+                              </div>
+                            </div>
+                          );
+                        })}
+
+                        <div style={sc.songSection}>
+                          <h4 style={sc.songTitle}>🎵 推奨練習曲</h4>
+                          {phase.songs.map((song, si) => (
+                            <div key={si} style={sc.songItem}>♪ {song}</div>
+                          ))}
+                        </div>
+
+                        <div style={sc.checkpointBox}>
+                          <span style={sc.checkpointLabel}>🏁 達成チェックポイント：</span>
+                          <span style={sc.checkpointText}>{phase.checkpoint}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* SCHEDULE TAB */}
+        {tab === "schedule" && (
+          <div style={s.fadeIn}>
+            <h2 style={s.sectionTitle}>週間学習スケジュール</h2>
+            <p style={s.sectionDesc}>1日20〜40分。無理なく続けられる設計で、12週間後には別人の発音に。</p>
+            <div style={sc.weekGrid}>
+              {PROGRAM.weekly.map((day, i) => (
+                <div key={i} style={{ ...sc.dayCard, ...(day.day === "日" ? sc.dayRest : {}) }}>
+                  <div style={{ ...sc.dayLabel, background: day.day === "日" ? "#555" : "#e17055" }}>{day.day}</div>
+                  <div style={sc.dayActivity}>{day.activity}</div>
+                  <div style={sc.dayTime}>⏱ {day.time}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={sc.tipsBox}>
+              <h3 style={sc.tipsTitle}>💡 続けるためのコツ</h3>
+              {[
+                "🎙️ 必ず声に出す — 目で読むだけでは発音は変わらない",
+                "📱 洋楽を「BGM」ではなく「教材」として聴く習慣をつける",
+                "🪞 鏡の前で口の形を確認しながら練習する",
+                "🎤 週1回、自分の発音を録音して客観的に聴き直す",
+                "❤️ 好きな曲・好きなアーティストを中心に選ぶ（継続が命）",
+              ].map((tip, i) => (
+                <div key={i} style={sc.tip}>{tip}</div>
+              ))}
+            </div>
+
+            <div style={sc.promiseBox}>
+              <div style={sc.promiseIcon}>🌟</div>
+              <div style={sc.promiseText}>
+                あなたの歌声の経験は、英語習得において普通の学習者より<br />
+                <strong>3〜5年分のアドバンテージ</strong>があります。<br />
+                その才能を最大限に活かしましょう。
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const s = {
+  root: {
+    minHeight: "100vh",
+    background: "#12121f",
+    fontFamily: "'Hiragino Sans', 'Yu Gothic', 'Segoe UI', sans-serif",
+    color: "#e8e8f0",
+    position: "relative",
+    overflow: "hidden",
+  },
+  bgCircle1: {
+    position: "fixed", top: -120, right: -120,
+    width: 400, height: 400, borderRadius: "50%",
+    background: "radial-gradient(circle, rgba(225,112,85,0.12) 0%, transparent 70%)",
+    pointerEvents: "none",
+  },
+  bgCircle2: {
+    position: "fixed", bottom: -100, left: -100,
+    width: 350, height: 350, borderRadius: "50%",
+    background: "radial-gradient(circle, rgba(162,155,254,0.1) 0%, transparent 70%)",
+    pointerEvents: "none",
+  },
+  header: {
+    background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+    borderBottom: "1px solid rgba(255,255,255,0.07)",
+    padding: "28px 20px 24px",
+  },
+  headerInner: {
+    maxWidth: 700, margin: "0 auto",
+    display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16,
+  },
+  logoTag: {
+    display: "inline-block",
+    background: "rgba(225,112,85,0.2)", color: "#e17055",
+    border: "1px solid rgba(225,112,85,0.3)",
+    borderRadius: 20, padding: "3px 14px",
+    fontSize: 12, fontWeight: 700, letterSpacing: 1.5, marginBottom: 10,
+  },
+  title: {
+    fontSize: 28, fontWeight: 900, margin: "0 0 6px",
+    letterSpacing: 2, color: "#fff",
+  },
+  subtitle: { fontSize: 13, color: "rgba(255,255,255,0.45)", margin: 0, lineHeight: 1.6 },
+  badge: {
+    background: "linear-gradient(135deg,#e17055,#d63031)",
+    borderRadius: 14, padding: "12px 16px",
+    fontSize: 13, fontWeight: 800, textAlign: "center",
+    color: "#fff", lineHeight: 1.5, flexShrink: 0,
+  },
+  tabBar: {
+    display: "flex", gap: 0,
+    background: "#1a1a2e",
+    borderBottom: "1px solid rgba(255,255,255,0.07)",
+    maxWidth: 700, margin: "0 auto",
+    padding: "0 16px",
+    overflowX: "auto",
+  },
+  tab: {
+    background: "none", border: "none",
+    color: "rgba(255,255,255,0.4)",
+    padding: "14px 16px", fontSize: 13, fontWeight: 600,
+    cursor: "pointer", whiteSpace: "nowrap",
+    borderBottom: "2px solid transparent",
+    transition: "all 0.2s",
+  },
+  tabActive: { color: "#e17055", borderBottom: "2px solid #e17055" },
+  content: { maxWidth: 700, margin: "0 auto", padding: "24px 16px 60px" },
+  sectionTitle: { fontSize: 22, fontWeight: 800, color: "#fff", margin: "0 0 8px", letterSpacing: -0.5 },
+  sectionDesc: { fontSize: 14, color: "rgba(255,255,255,0.45)", margin: "0 0 24px", lineHeight: 1.7 },
+  scienceGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 24 },
+  fadeIn: { animation: "fadeIn 0.3s ease" },
+};
+
+const sc = {
+  sciCard: {
+    background: "rgba(255,255,255,0.04)",
+    border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 16, padding: "18px 16px",
+  },
+  sciIcon: { fontSize: 28, marginBottom: 8 },
+  sciTitle: { fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 6 },
+  sciDesc: { fontSize: 12, color: "rgba(255,255,255,0.45)", lineHeight: 1.6 },
+  problemBox: {
+    background: "rgba(225,112,85,0.07)",
+    border: "1px solid rgba(225,112,85,0.2)",
+    borderRadius: 16, padding: "20px", marginBottom: 24,
+  },
+  problemTitle: { fontSize: 15, fontWeight: 800, color: "#e17055", margin: "0 0 16px" },
+  problemGrid: { display: "flex", flexDirection: "column", gap: 12 },
+  pItem: {
+    background: "rgba(0,0,0,0.2)", borderRadius: 12, padding: "12px 14px",
+    display: "flex", flexDirection: "column", gap: 4,
+  },
+  pProblem: { fontSize: 13, fontWeight: 700, color: "#ff7675" },
+  pCause: { fontSize: 12, color: "rgba(255,255,255,0.4)" },
+  pSolution: { fontSize: 13, fontWeight: 600, color: "#55efc4" },
+  roadmap: {
+    background: "rgba(255,255,255,0.03)",
+    border: "1px solid rgba(255,255,255,0.07)",
+    borderRadius: 16, padding: 20,
+  },
+  roadmapTitle: { fontSize: 15, fontWeight: 700, color: "#fff", margin: "0 0 16px" },
+  roadmapRow: { display: "flex", alignItems: "flex-start", gap: 0, overflowX: "auto" },
+  roadmapItem: { display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 80 },
+  roadmapDot: { width: 40, height: 40, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, zIndex: 1 },
+  roadmapLine: { position: "relative", height: 2, background: "rgba(255,255,255,0.1)", flex: 1, marginTop: -21, width: "100%" },
+  roadmapLabel: { fontSize: 10, color: "rgba(255,255,255,0.4)", marginTop: 8, textAlign: "center" },
+  roadmapName: { fontSize: 10, fontWeight: 700, color: "#fff", textAlign: "center" },
+  phaseList: { display: "flex", flexDirection: "column", gap: 12 },
+  phaseCard: { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden" },
+  phaseHeader: {
+    width: "100%", background: "none", border: "none", cursor: "pointer",
+    display: "flex", justifyContent: "space-between", alignItems: "center",
+    padding: "16px 18px", gap: 12, textAlign: "left",
+  },
+  phaseLeft: { display: "flex", alignItems: "center", gap: 14 },
+  phaseIcon: { fontSize: 28, flexShrink: 0 },
+  phaseNum: { fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 3 },
+  phaseName: { fontSize: 16, fontWeight: 800, color: "#fff", letterSpacing: 1 },
+  phaseFocus: { fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 2 },
+  phaseRight: { display: "flex", alignItems: "center", gap: 12, flexShrink: 0 },
+  progressRing: {
+    width: 40, height: 40, borderRadius: "50%",
+    display: "flex", alignItems: "center", justifyContent: "center",
+  },
+  progressRingInner: {
+    width: 30, height: 30, borderRadius: "50%",
+    background: "#12121f", display: "flex", alignItems: "center",
+    justifyContent: "center", fontSize: 10, fontWeight: 700, color: "#fff",
+  },
+  chevron: { color: "rgba(255,255,255,0.4)", fontSize: 12 },
+  phaseBody: { padding: "0 18px 20px", borderTop: "1px solid rgba(255,255,255,0.06)" },
+  goalBox: {
+    background: "rgba(255,255,255,0.04)", borderRadius: 12,
+    padding: "14px", margin: "16px 0 12px",
+  },
+  goalLabel: { fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.4)", marginBottom: 6 },
+  goalText: { fontSize: 14, color: "#fff", fontWeight: 600, lineHeight: 1.6 },
+  problemMini: { fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 8, lineHeight: 1.6 },
+  problemMiniLabel: { fontWeight: 700, color: "#ff7675" },
+  vocalLink: {
+    fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 18,
+    background: "rgba(162,155,254,0.08)", borderRadius: 10, padding: "10px 12px", lineHeight: 1.6,
+  },
+  vocalLinkLabel: { fontWeight: 700, color: "#a29bfe" },
+  drillTitle: { fontSize: 14, fontWeight: 700, color: "#fff", margin: "0 0 10px" },
+  drillCard: {
+    display: "flex", gap: 12, alignItems: "flex-start",
+    background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)",
+    borderRadius: 12, padding: "12px 14px", marginBottom: 8, cursor: "pointer",
+    transition: "all 0.2s",
+  },
+  drillDone: { opacity: 0.5, background: "rgba(85,239,196,0.05)", borderColor: "rgba(85,239,196,0.2)" },
+  drillCheck: { fontSize: 18, flexShrink: 0 },
+  drillInfo: { flex: 1 },
+  drillName: { fontSize: 13, fontWeight: 700, color: "#fff", marginBottom: 4 },
+  drillTime: { fontSize: 11, color: "rgba(255,255,255,0.35)", fontWeight: 400 },
+  drillDesc: { fontSize: 12, color: "rgba(255,255,255,0.45)", lineHeight: 1.6 },
+  songSection: { margin: "16px 0 12px" },
+  songTitle: { fontSize: 13, fontWeight: 700, color: "#fff", margin: "0 0 8px" },
+  songItem: {
+    fontSize: 13, color: "rgba(255,255,255,0.5)",
+    background: "rgba(255,255,255,0.04)", borderRadius: 8,
+    padding: "8px 12px", marginBottom: 6,
+  },
+  checkpointBox: {
+    background: "rgba(85,239,196,0.08)", border: "1px solid rgba(85,239,196,0.2)",
+    borderRadius: 12, padding: "12px 14px",
+    fontSize: 13, lineHeight: 1.6,
+  },
+  checkpointLabel: { fontWeight: 700, color: "#55efc4" },
+  checkpointText: { color: "rgba(255,255,255,0.7)" },
+  weekGrid: { display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 },
+  dayCard: {
+    display: "flex", alignItems: "center", gap: 14,
+    background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)",
+    borderRadius: 14, padding: "14px 16px",
+  },
+  dayRest: { opacity: 0.55 },
+  dayLabel: {
+    width: 32, height: 32, borderRadius: "50%",
+    display: "flex", alignItems: "center", justifyContent: "center",
+    fontSize: 13, fontWeight: 800, color: "#fff", flexShrink: 0,
+  },
+  dayActivity: { flex: 1, fontSize: 14, color: "#fff", fontWeight: 500 },
+  dayTime: { fontSize: 12, color: "rgba(255,255,255,0.35)", flexShrink: 0 },
+  tipsBox: {
+    background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 16, padding: "20px", marginBottom: 20,
+  },
+  tipsTitle: { fontSize: 15, fontWeight: 700, color: "#fff", margin: "0 0 14px" },
+  tip: {
+    fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.7,
+    padding: "8px 0", borderBottom: "1px solid rgba(255,255,255,0.06)",
+  },
+  promiseBox: {
+    background: "linear-gradient(135deg, rgba(225,112,85,0.15), rgba(162,155,254,0.15))",
+    border: "1px solid rgba(255,255,255,0.1)",
+    borderRadius: 20, padding: "28px 24px", textAlign: "center",
+  },
+  promiseIcon: { fontSize: 40, marginBottom: 12 },
+  promiseText: { fontSize: 15, color: "rgba(255,255,255,0.75)", lineHeight: 1.8 },
+};
